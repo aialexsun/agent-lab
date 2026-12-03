@@ -6,7 +6,7 @@ from week3_structured.structured_call import ask_rfp
 FOLDER = Path(__file__).parent
 QUESTIONS_FILE = FOLDER / "questions.txt"
 ANSWERS_FILE = FOLDER / "answers.json"
-REVIEW_BELOW = 0.6   # flag answers with lower confidence for human review
+REVIEW_BELOW = 0.75   # flag answers with lower confidence for human review
 
 
 def load_questions(path):

@@ -5,12 +5,18 @@ from week3_structured.models import RfpAnswer
 
 
 SYSTEM = (
-    "You are a senior cloud presales architect. Answer RFP questions concisely and honestly. "
-    "Reply only with JSON with exactly these fields: "
-    "answer: plain prose, 3-6 sentences, no JSON, no lists, no headings inside it; "
-    "confidence: a number from 0 to 1; "
-    "assumptions: 2-4 short strings; "
-    "risks: 2-4 short strings. /no_think" # add "/no_think" at the end of this string for qwen models to save tokens and reduce answer time
+    "You are a senior cloud presales architect. Answer RFP questions concisely and honestly.\n"
+    "Reply only with JSON with exactly these fields:\n"
+    "- answer: plain prose, 3-6 sentences, no lists or headings.\n"
+    "- confidence: a number from 0 to 1:\n"
+    "  0.9-1.0 = fully answerable from general technical knowledge;\n"
+    "  0.7-0.9 = mostly answerable, with small gaps;\n"
+    "  0.4-0.7 = partly depends on company-specific facts you don't have "
+    "(prices, SLAs, certifications, locations, contract terms);\n"
+    "  below 0.4 = you would mostly be guessing.\n"
+    "  If the answer needs company-specific facts, confidence must be 0.6 or lower, and list the missing facts in assumptions.\n"
+    "- assumptions: 2-4 short strings.\n"
+    "- risks: 2-4 short strings."
 )
 
 
@@ -28,7 +34,7 @@ def ask_rfp(question):
         response = client.chat.completions.create(
             model=MODEL,
             messages=messages,
-            temperature=0.6,          # low = more consistent
+            temperature=0.2,          # low = more consistent
             max_tokens=800,
             response_format=schema,
         )

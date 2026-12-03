@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 class RfpAnswer(BaseModel):
     answer: str
-    confidence: float = Field(ge=0, le=1)   # must be between 0 and 1
+    confidence: float = Field(ge=0, le=1)   # 0-100%
     assumptions: list[str]
     risks: list[str]
 
