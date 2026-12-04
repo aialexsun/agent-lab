@@ -11,9 +11,9 @@ Part of [The Architect Builds Agents](../README.md): a cloud architect learning 
 ```
 $ uv run ask.py "How do I roll back a Deployment to an earlier revision?"
 
-<answer in 2-3 sentences, each ending with a citation like [1]>
+To roll back a Deployment to an earlier revision, use `kubectl rollout undo deployment/<name>` to revert to the previous revision [2]. Alternatively, specify a target revision with `--to-revision=<number>` [2]. This action rolls back only the Pod template changes, not other updates like scaling [1]. First, verify the rollout history with `kubectl rollout history` to identify stable revisions [3]. After rollback, check the Deployment status to confirm success [4].
 
-[1] Deployments > Rolling Back a Deployment  (distance 0.xx)
+[1] Deployments > Rolling Back a Deployment  (distance 0.16)
     https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment
 ```
 
@@ -97,11 +97,6 @@ Test set: 10 questions in `questions.txt`. Full answers with source links: [resu
 Threshold: `MAX_DISTANCE = 0.3`, chosen because there was a clear gap between the groups of questions: 
 1-7 - the best cosine distance was 0.14, and worst (4th) was 0.25;
 8-10 - the best was 0.35, the worst - 0.43.
-
-What I learned:
-
-- _
-- _
 
 ## Settings
 
