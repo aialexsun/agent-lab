@@ -1,13 +1,14 @@
 [project]
 name = "agent-lab"
 version = "0.1.0"
-description = "Add your description here"
+description = "Learning to build AI agents in public, one week at a time"
 readme = "README.md"
 authors = [
     { name = "Aleksandr Suntsov", email = "347580522+aialexsun@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "chromadb>=1.5.9",
     "httpx>=0.28.1",
     "langchain-ollama>=1.1.0",
     "langgraph>=1.2.24",

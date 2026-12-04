@@ -1,0 +1,10 @@
+How does a Deployment perform a rolling update?
+How do I roll back a Deployment to an earlier revision?
+What is the difference between a Deployment and a StatefulSet?
+When should I use a DaemonSet?
+What is the difference between liveness, readiness and startup probes?
+What happens to the containers when a Pod is terminated?
+What time zone does a CronJob use for its schedule?
+How do I configure an Ingress with TLS certificates?
+How much does a managed Kubernetes cluster cost per month?
+How do I set up Prometheus to monitor my cluster?
