@@ -100,7 +100,7 @@ Week 6 needs the Kubernetes docs downloaded first; see [week6/README.md](week6/R
 
 ## Follow along
 
-- LinkedIn: [linkedin.com/in/alexanderssuntsov](https://www.linkedin.com/in/alexanderssuntsov)
+- LinkedIn: [linkedin.com/in/alexanderssuntsov](https://www.linkedin.com/in/aialexsun/)
 - Video series: [The Architect Builds Agents](https://www.youtube.com/@aialexsun) on YouTube
 
 ## Credits
