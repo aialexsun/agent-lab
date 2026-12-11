@@ -51,9 +51,9 @@ To estimate the monthly cost of VMs, I need details like the VM size (small, med
 
 [step 1] lookup_price({'service': 'storage_gb', 'size': 'standard'}) -> {'service': 'storage_gb', 'size': 'standard', 'price_usd_month': 0.05}
 [step 1] sum_costs({'items': [{'name': 'storage_gb standard', 'quantity': 1000, 'unit_price': 0.02}]}) -> {'total_usd_month': 20.0}
-[step 1] convert_currency({'amount': 20, 'from_cur': 'USD', 'to_cur': 'CUR'}) -> {'amount': 1656.99, 'currency': 'CUR', 'rate': 82.849685, 'rate_meaning': 'CUR per 1 USD', 'source': 'open.er-api.com', 'updated': 'Fri, 13 Nov 2026 00:02:31 +0000'}  
+[step 1] convert_currency({'amount': 20, 'from_cur': 'USD', 'to_cur': 'CUR'}) -> {'amount': 200, 'currency': 'CUR', 'rate': 10, 'rate_meaning': 'CUR per 1 USD', 'source': 'open.er-api.com', 'updated': 'Fri, 13 Nov 2026 00:02:31 +0000'}  
 [step 2] FINAL ANSWER:
-The cost for 1 TB (1000 GB) of storage is **50 USD/month**. Converted to CUR using the latest exchange rate (1 USD = 82.85 CUR), this equals **4,142.48 CUR/month**.
+The cost for 1 TB (1000 GB) of storage is **50 USD/month**. Converted to CUR using the latest exchange rate (1 USD = 10 CUR), this equals **500 CUR/month**.
 
 Breakdown Table
 | Item               | Quantity | Unit Price (USD) | Total (USD) | Total (CUR)   |

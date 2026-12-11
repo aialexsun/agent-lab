@@ -134,7 +134,7 @@ def run_agent(question):
                 result = FUNCTIONS[name](**args) if name in FUNCTIONS else {"error": f"Unknown tool {name}"}
             except Exception as e:
                 args = call.function.arguments
-                result = {"error": f"{type(e).name}: {e}"}
+                result = {"error": f"{type(e).__name__}: {e}"}
             print(f"[step {step}] {name}({args}) -> {result}")
             messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)})
 

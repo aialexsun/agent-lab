@@ -44,7 +44,7 @@ question = input("You: ")
 
 # messages = [{"role": "user", "content": "What is the capital of France?"}]
 messages = [
-    {"role": "system", "content": "You are a helpful assistant. Use a tool only when it is needed; otherwise answer from your own knowledge."},
+    #{"role": "system", "content": "You are a helpful assistant. Use a tool only when it is needed; otherwise answer from your own knowledge."},
     {"role": "user", "content": question},
     #{"role": "user", "content": "What is the capital of France?"},
 ]
