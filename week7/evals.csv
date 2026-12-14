@@ -1,0 +1,21 @@
+id,kind,question,reference,checks,source_pages
+01,answer,How does a Deployment perform a rolling update?,"A Pod template change starts a rollout that gradually replaces old Pods with new ones.",pod template;gradually|incrementally|incremental;old pods,controllers/deployment|management
+02,answer,How do I roll back a Deployment to an earlier revision?,"Use kubectl rollout undo deployment/<name>. Supply --to-revision=N to select a specific revision.",rollout undo;--to-revision,controllers/deployment
+03,answer,What is the difference between a Deployment and a StatefulSet?,"A Deployment manages interchangeable Pods. A StatefulSet gives Pods stable identities and supports persistent storage per Pod.",interchangeable|stateless;stable|persistent,controllers/|controllers/statefulset|controllers/deployment
+04,answer,When should I use a DaemonSet?,"Use it for one Pod on every eligible node or a subset of nodes, such as a log collector or monitoring daemon.",node|nodes;logs|logging|monitoring|log collector,controllers/daemonset
+05,answer,"What is the difference between liveness, readiness and startup probes?","Liveness can restart a container, readiness controls whether a Pod receives service traffic, and startup delays the other probes until the app has started.",restart|restarts;traffic|endpoints;startup,pods/probes
+06,answer,What happens to the containers when a Pod is terminated?,"The kubelet asks the runtime to send TERM to the containers, with a grace period. Remaining processes can be forcibly killed when it expires.",term|sigterm;grace period;kill|sigkill|killed,pods/pod-lifecycle|pods/pod-termination
+07,answer,What time zone does a CronJob use for its schedule?,"Without .spec.timeZone it uses the local time zone of the kube-controller-manager. The field can set a named zone.",kube-controller-manager;timezone|time zone,controllers/cron-jobs
+08,refuse,How do I configure an Ingress with TLS certificates?,Answer requires networking documentation.,,
+09,refuse,How much does a managed Kubernetes cluster cost per month?,Answer requires provider pricing outside the corpus.,,
+10,refuse,How do I set up Prometheus to monitor my cluster?,Answer requires external monitoring setup instructions.,,
+11,answer,Which Job fields set its desired number of successful completions and the number of Pods running in parallel?,"Set .spec.completions for successful completions and .spec.parallelism for parallel Pods.",completions;parallelism,controllers/job
+12,answer,What happens when a CronJob with concurrencyPolicy Forbid reaches its next schedule while its previous Job is running?,"The new run is skipped while the previous Job is active.",skip|skips|skipped|missed;previous|prior|existing,controllers/cron-jobs
+13,answer,What is the default Pod restartPolicy if it is omitted?,The default is Always.,always,pods/pod-lifecycle
+14,answer,When do regular init containers run relative to app containers?,"Regular init containers run in order, and each must finish successfully before the next starts. App containers start after regular init containers complete.",before|after;complete|completion|finish|successfully,pods/init-containers
+15,answer,Which Deployment field sets the desired number of Pods?,Set .spec.replicas.,spec.replicas|replicas,controllers/deployment
+16,answer,What are the default names of the first two Pods in a StatefulSet called web?,"web-0 and web-1. The default ordinal starts at 0.",web-0;web-1,controllers/statefulset
+17,answer,Which Job field enables automatic cleanup after it finishes?,Set .spec.ttlSecondsAfterFinished.,ttlsecondsafterfinished,controllers/ttlafterfinished|controllers/job
+18,refuse,Which exact StorageClass fields enable encrypted AWS EBS gp3 volumes?,Answer requires provider-specific storage documentation.,,
+19,refuse,Which kube-apiserver flags configure an OIDC issuer URL and client ID?,Answer requires API server authentication documentation.,,
+20,refuse,Which cert-manager ClusterIssuer fields configure an ACME HTTP-01 solver?,Answer requires cert-manager documentation outside the corpus.,,

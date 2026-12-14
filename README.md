@@ -18,6 +18,7 @@ Everything runs on a laptop with local models through [Ollama](https://ollama.co
 | 4 | [`week4`](week4) | Cloud cost estimator agent: a hand-written loop with three tools | Tool calling and the agent loop, no framework ([README](week4/README.md)) |
 | 5 | [`week5`](week5) | The same tools as an MCP server, an agent that uses it, and a LangGraph version | MCP and what a framework adds |
 | 6 | [`week6`](week6) | Q&A over the Kubernetes docs: every sentence cites its source, or it says "I don't know" | Retrieval (RAG), embeddings, honest refusals ([README](week6/README.md)) |
+| 7 | [`week7`](week7) | A 20-question benchmark comparing two prompts for the Kubernetes Q&A app | Evaluations, tracing, latency and estimated generation cost ([README](week7/README.md)) |
 
 ## Stack
 
@@ -26,7 +27,8 @@ Everything runs on a laptop with local models through [Ollama](https://ollama.co
 - **`openai`** client pointed at Ollama's OpenAI-compatible API, so moving to a cloud model means changing the address, key and model name only
 - **Pydantic** for structured output, **pytest** for tests
 - **MCP** Python SDK (v2), **LangGraph** with `langchain-ollama`
-- **Chroma** as the vector database (week 6)
+- **Chroma** as the vector database (weeks 6 and 7)
+- **Langfuse** for optional local tracing, with Python checks and an Ollama judge for evaluation (week 7)
 
 ## Set up
 
@@ -84,6 +86,14 @@ cd week6; uv run ingest.py; uv run ask.py "How do I roll back a Deployment?"
 
 Week 6 needs the Kubernetes docs downloaded first; see [week6/README.md](week6/README.md).
 
+Week 7 uses the Week 6 index. From the repo root, try two questions before running the full benchmark:
+
+```powershell
+uv run .\week7\run_evals.py --label baseline --only 02 10 --no-trace
+```
+
+See [week7/README.md](week7/README.md) to compare both prompts on all 20 questions, enable local tracing and interpret the results.
+
 ## Ground rules
 
 - **Learning in the open.** Commits show the real path, including the fixes. The weekly READMEs list what broke and why.
@@ -92,9 +102,8 @@ Week 6 needs the Kubernetes docs downloaded first; see [week6/README.md](week6/R
 
 ## Coming next
 
-- An agent built from scratch on camera, and a closer look at how agents fail
+- Presales Copilot v1, combining retrieval, tools and evaluations behind a FastAPI service with a Streamlit UI and Docker
 - n8n and other no-code tools versus Python
-- Evaluations: measuring whether an agent is actually right
 - Prompt injection: attacking my own agent, then defending it
 - Deploying an agent to the cloud and measuring what it costs to run
 
@@ -105,4 +114,4 @@ Week 6 needs the Kubernetes docs downloaded first; see [week6/README.md](week6/R
 
 ## Credits
 
-Week 6 answers questions from the [Kubernetes documentation](https://kubernetes.io/docs/), © The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The docs are not stored in this repo.
+Weeks 6 and 7 use the [Kubernetes documentation](https://kubernetes.io/docs/), © The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The docs are not stored in this repo.

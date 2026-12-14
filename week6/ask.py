@@ -24,22 +24,33 @@ def retrieve(question: str) -> list[dict]:
     return [h for h in hits if h["distance"] <= MAX_DISTANCE]
 
 
-def answer(question: str) -> tuple[str, list[dict]]:
-    """Return (answer text, hits). No relevant chunks means no model call at all."""
-    hits = retrieve(question)
-    if not hits:
-        return NO_ANSWER, []
+def generate(
+    question: str, hits: list[dict], system: str = SYSTEM
+) -> tuple[str, int | None, int | None]:
+    """Run the existing answer call and return its reported token counts."""
     sources = "\n\n".join(f"[{i}] {h['text']}" for i, h in enumerate(hits, 1))
     reply = llm.chat.completions.create(
         model=CHAT_MODEL,
         temperature=0,
         messages=[
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": f"Sources:\n\n{sources}\n\nQuestion: {question}"},
         ],
     )
     text = reply.choices[0].message.content or ""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()  # drop qwen3's thinking, if shown
+    usage = reply.usage
+    input_tokens = usage.prompt_tokens if usage is not None else None
+    output_tokens = usage.completion_tokens if usage is not None else None
+    return text, input_tokens, output_tokens
+
+
+def answer(question: str) -> tuple[str, list[dict]]:
+    """Return (answer text, hits). No relevant chunks means no model call at all."""
+    hits = retrieve(question)
+    if not hits:
+        return NO_ANSWER, []
+    text, _, _ = generate(question, hits)
     return text, hits
 
 
