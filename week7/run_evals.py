@@ -26,9 +26,14 @@ from ask import MAX_DISTANCE, NO_ANSWER, SYSTEM, TOP_K, cited, generate, retriev
 from rag_common import CHAT_MODEL, EMBED_MODEL, get_collection, llm
 
 CANDIDATE = SYSTEM.replace(
-    "After every sentence, cite the source number in square brackets, e.g. [2].",
-    "For every factual claim, cite a numbered chunk that directly supports it. "
-    "Omit any detail you cannot support from the chunks.",
+    "After every sentence, cite the source number "
+    "in square brackets, e.g. [2].",
+
+    "For every factual claim, cite a numbered chunk "
+    "that directly supports it. "
+    "Always use square brackets for citations, e.g. [2]. "
+    "For multiple sources, use separate brackets, e.g. [1] [3]. "
+    "Omit any detail you cannot support from the chunks."
 )
 JUDGE_RUBRIC = (
     "Evaluate only the supplied candidate answer, reference and cited passages. "
