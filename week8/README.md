@@ -6,7 +6,10 @@ I built one local app for three presales tasks. It answers questions from a smal
 
 ## Two-minute walkthrough
 
-<!-- public link to a two-minute demo. -->
+[![Presales Copilot Demo](https://img.youtube.com/vi/N2BAUTzprWw/hqdefault.jpg)](https://youtu.be/N2BAUTzprWw)
+
+▶️ Click the thumbnail to watch the 2-minute demo.
+
 Try a Deployment rollback question, open its citation, then ask about Prometheus setup. Request three medium VMs plus the fixed database. Finish with a generic backup question and inspect the assumptions before using the draft.
 
 ## Architecture
