@@ -1,0 +1,6 @@
+-r learn/requirements.txt
+chromadb==1.5.9
+openai==3.43.0
+pydantic==2.14.2
+python-dotenv==1.2.4
+langfuse==5.3.0

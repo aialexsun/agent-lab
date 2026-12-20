@@ -1,0 +1,41 @@
+name: presales-copilot
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: week8/Dockerfile
+    image: presales-copilot:week8
+    pull_policy: build
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NO_PROXY: localhost,127.0.0.1,host.docker.internal
+      no_proxy: localhost,127.0.0.1,host.docker.internal
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LLM_MODEL: qwen3:8b
+      LLM_API_KEY: ollama
+      W8_TRACE: ${W8_TRACE:-0}
+      LANGFUSE_BASE_URL: http://host.docker.internal:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      W7_INPUT_USD_PER_M: ${W7_INPUT_USD_PER_M:-}
+      W7_OUTPUT_USD_PER_M: ${W7_OUTPUT_USD_PER_M:-}
+      W7_PRICE_BASIS: ${W7_PRICE_BASIS:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 180s
+  ui:
+    image: presales-copilot:week8
+    pull_policy: never
+    environment:
+      NO_PROXY: localhost,127.0.0.1,api
+      no_proxy: localhost,127.0.0.1,api
+    command: ["streamlit", "run", "week8/ui.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"

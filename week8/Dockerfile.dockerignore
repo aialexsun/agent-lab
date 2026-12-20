@@ -1,0 +1,17 @@
+**
+!config.py
+!week3_structured/__init__.py
+!week3_structured/models.py
+!week3_structured/structured_call.py
+!week5/cost_tools.py
+!week5/prices.csv
+!week6/ask.py
+!week6/rag_common.py
+!week6/ingest.py
+!week7/evals.csv
+!week7/eval_metrics.py
+!week7/run_evals.py
+!week8/requirements.txt
+!week8/learn/requirements.txt
+!week8/sample/**/*.md
+!week8/*.py
